@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SI Code Lab · Project, 3D viewers and documents</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap">
+<style>
+:root{--sky:#6EC1E4;--leaf:#61CE70;--navy:#163A5F;--gray:#54595F;--cream:#FDF9F4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--gray);font:16px/1.55 "Roboto Flex",system-ui,sans-serif}
+h1,h2,h3{font-family:"Inria Serif",Georgia,serif;color:var(--navy);line-height:1.2;margin:0 0 .4em}
+a{color:var(--navy)}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eee}
+.nav{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;padding:10px 20px;flex-wrap:wrap}
+.nav b{font-family:"Inria Serif",serif;color:var(--navy);font-size:18px;margin-right:auto}
+.nav a{text-decoration:none;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(180deg,var(--cream),#fff);padding:46px 20px 30px}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.tag{display:inline-block;background:#fff4e5;color:#a35b00;border:1px solid #f2c98a;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.lead{font-size:18px;max-width:780px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 0}
+.stat{background:#fff;border:1px solid #e8eef3;border-left:4px solid var(--sky);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 24px/1.1 "Inria Serif",serif;color:var(--navy)}
+.stat span{font-size:13px}
+section{padding:40px 0;border-top:1px solid #f0f0f0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+ul.facts{padding-left:18px;margin:.4em 0}ul.facts li{margin:.3em 0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.vcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #e6ebef;border-radius:14px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
+.vcard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(22,58,95,.12)}
+.vcard img{width:100%;height:auto;aspect-ratio:900/553;object-fit:cover;display:block;background:var(--cream)}
+.vb{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.vb h3{font-size:19px}.vb p{font-size:14px;margin:0 0 12px;flex:1}
+.go{align-self:flex-start;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.gal figure{margin:0;border:1px solid #eee;border-radius:12px;overflow:hidden;background:var(--cream)}
+.gal img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.gal figcaption{padding:8px 12px;font-size:13px}
+.docgrp{border:1px solid #e6ebef;border-radius:12px;margin:10px 0;background:#fff}
+.docgrp summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--navy)}
+.docgrp .c{background:var(--leaf);color:#fff;border-radius:999px;padding:0 8px;font-size:12px;margin-left:6px}
+.docgrp ul{margin:0;padding:0 16px 14px 34px}.docgrp li{margin:.45em 0;font-size:14.5px}
+.d{color:#8a9096;font-size:12.5px;margin-left:6px}.n{display:block;color:#7a8086;font-size:12.5px}
+.note{background:var(--cream);border-left:4px solid var(--leaf);padding:10px 14px;border-radius:8px;font-size:14px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;margin:6px 8px 0 0}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+footer{padding:30px 20px;text-align:center;font-size:13px;color:#8a9096;border-top:1px solid #eee}
+
+.cut{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.cut th,.cut td{border-bottom:1px solid #eef1f4;padding:6px 8px;text-align:left}.cut th{color:var(--navy);font-weight:700;background:var(--cream)}.cut td.r,.cut th.r{text-align:right}.src{font-size:12.5px;color:#7a8086;margin:.4em 0 0}.gal.tall img{aspect-ratio:auto;object-fit:contain;background:#fff}.gal figure.wide{grid-column:1/-1}.gal figure.wide img{aspect-ratio:auto;object-fit:contain;background:#fff}.gal figure.mob img{aspect-ratio:auto;object-fit:contain;max-height:520px;background:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav"><b>SI Code Lab</b><a href="#overview">Overview</a><a href="#budget">Budget</a><a href="#viewers">3D viewers</a><a href="#gallery">Renders &amp; plans</a><a href="#docs">Documents</a></div></header>
+<div class="hero"><div class="wrap">
+<span class="tag">Draft · design in progress</span>
+<h1>SI Code Lab</h1>
+<p class="lead">Workspace design for the Intelipark AI/SI Code Lab: the Lab on the Torre A roof garden at Kaabin Tulum, and the two-person coworking table approved for the Code Lab team.</p>
+<div class="stats">
+<div class="stat"><b>20.20 m²</b><span>Lab floor area, glass wall to baths</span></div>
+<div class="stat"><b>3.08 m</b><span>clear height under the slab</span></div>
+<div class="stat"><b>7</b><span>linear LED lamps, 3,000 lm each</span></div>
+<div class="stat"><b>534 lx</b><span>average on the desks at 8 PM (target 500)</span></div>
+<div class="stat"><b>140 cm</b><span>coworking table for 2 (60 deep, 75 high)</span></div>
+<div class="stat"><b>5</b><span>interactive 3D viewers</span></div>
+</div>
+<p><a class="btn" href="viewers/torre-a-lab-8pm-selva.html">Open the Lab at 8 PM</a><a class="btn alt" href="#docs">All documents</a></p>
+</div></div>
+<main class="wrap">
+<section id="overview">
+<h2>Overview &amp; scope</h2>
+<div class="cols">
+<div>
+<h3>Intelipark AI/SI Lab · Torre A</h3>
+<ul class="facts">
+<li>Roof Garden level above Level 2 of Torre A, Kaabin Tulum (roof area 28.7 m²). The Lab is closed off with an aluminium and glass wall and an automatic door.</li>
+<li>Useful Lab area 20.20 m²: 6.39 m long, 2.76 m widening to 3.56 m. Clear height 3.08 m from the roof-garden floor to the underside of the slab.</li>
+<li>Furniture: 3 katalox tables of 184.9 × 50 × 75 cm plus 1 short table of 110 × 50 × 75 cm, four workstations with Herman Miller Aeron chairs, and a 2-seat loveseat lounge (130 × 80 × 75 cm).</li>
+<li>Two pool openings of 1.20 × 2.40 m closed by identical katalox barn doors (130 × 250 × 3.5 cm).</li>
+<li>Ceiling: bare light-grey concrete slab with 2 ceiling fans (52 in), 2 Wi-Fi access points, a mesh cable tray and 2 mirrors of 240 × 80 cm.</li>
+<li>Lighting study: 7 linear LED lamps of 120 cm (3 on the north wall, 3 on the south wall, 1 over the aisle). At 20:00, lamps only, the desks get 533 to 564 lx and the tables average 534 lx (min 414, max 620, uniformity 0.78) against a 500 lx target. The method is approximate and should be checked on site with a light meter.</li>
+</ul>
+<p class="src">Sources: Lab Torre A project file of 22 Nov 2026 (pages 4, 7 and 8), 3D viewers and plans in Drive. Status in the file: draft.</p>
+</div>
+<div>
+<h3>Coworking table for 2 · AI Code Lab</h3>
+<ul class="facts">
+<li>Table 140 × 60 × 75 cm with 2 stools of 40 × 35 × 46 cm. Design approved 19 Oct 2026 (140 cm version).</li>
+<li>Material: solid wood (pine or parota, stained) or veneered MDF, dark walnut finish.</li>
+<li>Clearances across the 140 cm: 4 + 11 + 40 + 30 + 40 + 11 + 4. Free height under the rail 67 cm, seat top 29 cm below the tabletop, 70 cm of table per person.</li>
+<li>Desktop and mobile 3D viewers plus a 2-page technical sheet.</li>
+</ul>
+<p class="src">Sources: AI Code Lab – Mesa Coworking 2 Personas sheet and Project Tracker (19 and 23 Oct 2026).</p>
+<details class="docgrp"><summary>Cut list (cm)</summary><div style="padding:0 16px 12px"><table class="cut"><thead><tr><th>Piece</th><th>Item</th><th class="r">Qty</th><th class="r">Length</th><th class="r">Width</th><th class="r">Thick.</th></tr></thead><tbody><tr><td>Tabletop</td><td>Table</td><td class="r">1</td><td class="r">140</td><td class="r">60</td><td class="r">3</td></tr><tr><td>Side / leg slab</td><td>Table</td><td class="r">2</td><td class="r">72</td><td class="r">60</td><td class="r">4</td></tr><tr><td>Back panel (apron)</td><td>Table</td><td class="r">1</td><td class="r">132</td><td class="r">35</td><td class="r">2</td></tr><tr><td>Front rail</td><td>Table</td><td class="r">1</td><td class="r">132</td><td class="r">5</td><td class="r">2</td></tr><tr><td>Seat with 12 × 3 slot</td><td>Stool</td><td class="r">2 (1 per stool)</td><td class="r">40</td><td class="r">35</td><td class="r">3</td></tr><tr><td>Side slab</td><td>Stool</td><td class="r">4</td><td class="r">43</td><td class="r">35</td><td class="r">3</td></tr><tr><td>Front / back apron</td><td>Stool</td><td class="r">4</td><td class="r">34</td><td class="r">6</td><td class="r">2</td></tr><tr><td>Lower crosspiece</td><td>Stool</td><td class="r">4</td><td class="r">34</td><td class="r">4</td><td class="r">2</td></tr><tr><td>Fixing strip</td><td>Stool</td><td class="r">4</td><td class="r">28</td><td class="r">3</td><td class="r">3</td></tr></tbody></table></div></details>
+</div>
+</div>
+
+</section>
+<section id="budget">
+<h2>Budget summary · Torre A Lab</h2>
+<div class="stats">
+<div class="stat"><b>$392,659.82</b><span>MXN known in the Design Boss quote sheet (24 of 44 lines priced, 7 lamps)</span></div>
+<div class="stat"><b>+ $256,138.73</b><span>MXN lowest verified prices, Quote Boss SBQ-2026-006 (7 lines)</span></div>
+<div class="stat" style="border-left-color:var(--leaf)"><b>$648,798.55</b><span>MXN total known · ≈ US$34,099 (Banxico FIX 19.0270)</span></div>
+</div>
+<table class="cut" style="margin-top:16px"><thead><tr><th>Category (Design Boss sheet)</th><th class="r">Lines / priced</th><th class="r">Subtotal MXN</th></tr></thead><tbody>
+<tr><td>Joinery (katalox, René)</td><td class="r">6 / 2</td><td class="r">$52,800.00</td></tr>
+<tr><td>Doors, hardware and glass</td><td class="r">6 / 0</td><td class="r">—</td></tr>
+<tr><td>Furniture</td><td class="r">4 / 1</td><td class="r">$139,440.00</td></tr>
+<tr><td>Lighting and fans (7 LED = $5,229)</td><td class="r">3 / 2</td><td class="r">$12,524.00</td></tr>
+<tr><td>Civil works / finishes</td><td class="r">2 / 1</td><td class="r">$2,050.88</td></tr>
+<tr><td>Air conditioning</td><td class="r">2 / 1</td><td class="r">$9,999.00</td></tr>
+<tr><td>Network and data (UniFi)</td><td class="r">8 / 7</td><td class="r">$38,274.21</td></tr>
+<tr><td>Electrical and ceiling tray</td><td class="r">7 / 5</td><td class="r">$8,515.00</td></tr>
+<tr><td>Power backup (Growatt + Deye)</td><td class="r">2 / 2</td><td class="r">$53,544.49</td></tr>
+<tr><td>Computing / AI / workstations</td><td class="r">4 / 3</td><td class="r">$75,512.24</td></tr>
+<tr><th>Known (priced lines only)</th><th class="r">44 / 24</th><th class="r">$392,659.82</th></tr>
+</tbody></table>
+<table class="cut" style="margin-top:16px"><thead><tr><th>Lowest verified prices (Quote Boss, SBQ-2026-006)</th><th class="r">MXN</th></tr></thead><tbody>
+<tr><td>5 · Barn door hardware kit</td><td class="r">$2,464.00</td></tr>
+<tr><td>10b · Automatic door operator (DK120)</td><td class="r">$36,146.15</td></tr>
+<tr><td>11 · Loveseat</td><td class="r">$5,900.00</td></tr>
+<tr><td>12 · Jute rug 120×180</td><td class="r">$1,990.00</td></tr>
+<tr><td>14 · Wicker pendants ×6</td><td class="r">$7,194.00</td></tr>
+<tr><td>17a · L brackets for cable tray ×13</td><td class="r">$2,166.58</td></tr>
+<tr><td>20 · GPU workstation (128 GB + 2 TB + 4 TB separate)</td><td class="r">$200,278.00</td></tr>
+<tr><th>Sum of verified prices</th><th class="r">$256,138.73</th></tr>
+</tbody></table>
+<div class="note" style="margin-top:14px">Not yet included: René's joinery (short table, mirror frames, katalox leaves and stops), the glass and aluminium wall (8 glaziers asked, no prices yet), tray joints/divider/caps, custom rugs and ParkingCorp labour (ceiling removal, minisplit, electrical). References without an exact spec add $10,784.72 (indicative $659,583.27). Starlink is on hold for the Mini 2 and counts $0. The LE quote draft v5 ($413,060.21 known, including ParkingCorp and travel) has a different scope and is not added to this figure. All prices are drafts, not sent to a client.</div>
+<p class="src">Source: <a href="https://drive.google.com/file/d/1LEjy5fBAtFYtxDNWx2ShL7DIIMQ44vcB/view" target="_blank" rel="noopener">Lab project file, 22 Nov 2026, p. 3</a> · <a href="https://docs.google.com/spreadsheets/d/1oyL1eUhUiKuJUPNNHzwkZKTrGaSYTUJi64buhViyFBY/edit" target="_blank" rel="noopener">Design Boss quote sheet</a> · <a href="https://docs.google.com/spreadsheets/d/1IBt8G4pWIH48KCZMh4Je31n_2Ar1ezrPpYVGdZbSRx0/edit" target="_blank" rel="noopener">Quote Boss comparison</a></p>
+</section>
+<section id="viewers">
+<h2>Interactive 3D viewers</h2>
+<p>Each viewer runs in the browser (WebGL). Drag to rotate, scroll or pinch to zoom.</p>
+<div class="vgrid"><a class="vcard" href="viewers/torre-a-lab.html"><img src="img/thumbs/torre-a-lab.jpg" alt="Interior of the Torre A Lab in the 3D viewer" width="900" height="553" loading="lazy"><div class="vb"><h3>Torre A Lab · 3D model</h3><p>Furnished Lab interior with explosion slider, barn doors, camera presets (entrance and stair, baths, plan, tables, lounge) and a roof-slab toggle. Drive file dated 18 Nov 2026.</p><span class="go">Open 3D viewer</span></div></a><a class="vcard" href="viewers/torre-a-lab-iluminacion.html"><img src="img/thumbs/torre-a-lab-iluminacion.jpg" alt="Lighting study viewer of the Torre A Lab" width="900" height="553" loading="lazy"><div class="vb"><h3>Torre A Lab · lighting study</h3><p>Sun by hour, day of year and orientation plus 7 linear LED lamps; reports lux on the desks. Drive file dated 21 Nov 2026.</p><span class="go">Open 3D viewer</span></div></a><a class="vcard" href="viewers/torre-a-lab-8pm-selva.html"><img src="img/thumbs/torre-a-lab-8pm-selva.jpg" alt="Torre A Lab at 8 PM with a lux heat map" width="900" height="553" loading="lazy"><div class="vb"><h3>Torre A Lab · 8 PM, jungle context</h3><p>Opens at 8 PM with the lux heat map and lamps on; roof-garden context with native jungle. Drive file dated 22 Nov 2026.</p><span class="go">Open 3D viewer</span></div></a><a class="vcard" href="viewers/mesa-coworking-2p.html"><img src="img/thumbs/mesa-coworking-2p.jpg" alt="Coworking table with two stools in the 3D viewer" width="900" height="553" loading="lazy"><div class="vb"><h3>Coworking table for 2 · desktop</h3><p>Interactive 140 × 60 × 75 cm table with 2 stools: explosion, length/depth/height sliders, dimension overlay. Drive file dated 19 Oct 2026.</p><span class="go">Open 3D viewer</span></div></a><a class="vcard" href="viewers/mesa-coworking-2p-movil.html"><img src="img/thumbs/mesa-coworking-2p-movil.jpg" alt="Mobile version of the coworking table viewer" width="900" height="553" loading="lazy"><div class="vb"><h3>Coworking table for 2 · mobile</h3><p>Touch version of the same table: one finger rotates, pinch zooms, two fingers pan. Drive file dated 19 Oct 2026.</p><span class="go">Open 3D viewer</span></div></a></div>
+</section>
+<section id="gallery">
+<h2>Renders &amp; plans</h2>
+<div class="gal"><figure class="wide"><a href="img/lab-plano.jpg"><img src="img/lab-plano.jpg" alt="Torre A Lab · furnished floor plan (dimensions in m). Footnotes cropped; full sheet in Drive." loading="lazy"></a><figcaption>Torre A Lab · furnished floor plan (dimensions in m). Footnotes cropped; full sheet in Drive.</figcaption></figure><figure class="wide"><a href="img/lab-p03-resumen-costos.jpg"><img src="img/lab-p03-resumen-costos.jpg" alt="Lab project file, 22 Nov 2026, p. 3 · cost summary with charts" loading="lazy"></a><figcaption>Lab project file, 22 Nov 2026, p. 3 · cost summary with charts</figcaption></figure><figure class="wide"><a href="img/lab-p07-plano-techo-lux.jpg"><img src="img/lab-p07-plano-techo-lux.jpg" alt="Lab project file, p. 7 · ceiling plan with 7 lamps, cable tray, APs, fans and lux values" loading="lazy"></a><figcaption>Lab project file, p. 7 · ceiling plan with 7 lamps, cable tray, APs, fans and lux values</figcaption></figure><figure class="wide"><a href="img/lab-p08-estudio-iluminacion.jpg"><img src="img/lab-p08-estudio-iluminacion.jpg" alt="Lab project file, p. 8 · 8 PM lighting study (desks 533 to 564 lx)" loading="lazy"></a><figcaption>Lab project file, p. 8 · 8 PM lighting study (desks 533 to 564 lx)</figcaption></figure><figure class=""><a href="img/lab-render-1.jpg"><img src="img/lab-render-1.jpg" alt="Render 1 · the Lab seen through the glass wall" loading="lazy"></a><figcaption>Render 1 · the Lab seen through the glass wall</figcaption></figure><figure class=""><a href="img/lab-render-4-escalera.jpg"><img src="img/lab-render-4-escalera.jpg" alt="Render 4 · stair and glass wall" loading="lazy"></a><figcaption>Render 4 · stair and glass wall</figcaption></figure><figure class=""><a href="img/lab-render-6-espejos-lamparas.jpg"><img src="img/lab-render-6-espejos-lamparas.jpg" alt="Render 6 · mirrors and pendant lamps over the desks" loading="lazy"></a><figcaption>Render 6 · mirrors and pendant lamps over the desks</figcaption></figure><figure class=""><a href="img/lab-render-7-lounge.jpg"><img src="img/lab-render-7-lounge.jpg" alt="Render 7 · lounge end, bath doors and wall unit" loading="lazy"></a><figcaption>Render 7 · lounge end, bath doors and wall unit</figcaption></figure><figure class=""><a href="img/lab-render-techo.jpg"><img src="img/lab-render-techo.jpg" alt="Ceiling render · slab, fans and pendant lamps" loading="lazy"></a><figcaption>Ceiling render · slab, fans and pendant lamps</figcaption></figure><figure class=""><a href="img/lab-render-vidrio.jpg"><img src="img/lab-render-vidrio.jpg" alt="Glass-wall render · aluminium frame, railing and desks" loading="lazy"></a><figcaption>Glass-wall render · aluminium frame, railing and desks</figcaption></figure><figure class=""><a href="img/lab-visor-azotea-selva-dia.jpg"><img src="img/lab-visor-azotea-selva-dia.jpg" alt="3D viewer capture · roof garden with native jungle, daytime" loading="lazy"></a><figcaption>3D viewer capture · roof garden with native jungle, daytime</figcaption></figure><figure class=""><a href="img/lab-visor-8pm-mapa-calor.jpg"><img src="img/lab-visor-8pm-mapa-calor.jpg" alt="3D viewer capture · 8 PM lux heat map (green = 500 lx or more)" loading="lazy"></a><figcaption>3D viewer capture · 8 PM lux heat map (green = 500 lx or more)</figcaption></figure><figure class=""><a href="img/mesa-vista-3d.jpg"><img src="img/mesa-vista-3d.jpg" alt="Coworking table · 3D view with 2 stools" loading="lazy"></a><figcaption>Coworking table · 3D view with 2 stools</figcaption></figure><figure class=""><a href="img/mesa-explosion.jpg"><img src="img/mesa-explosion.jpg" alt="Coworking table · exploded view of the parts" loading="lazy"></a><figcaption>Coworking table · exploded view of the parts</figcaption></figure><figure class="mob"><a href="img/mesa-movil.jpg"><img src="img/mesa-movil.jpg" alt="Coworking table · mobile viewer" loading="lazy"></a><figcaption>Coworking table · mobile viewer</figcaption></figure></div>
+</section>
+<section id="docs">
+<h2>Documents</h2>
+<p>Links open Google Drive; access follows the Drive sharing settings.</p>
+<details class="docgrp" open><summary>Torre A Lab · plans and drawings <span class="c">7</span></summary><ul><li><a href="https://drive.google.com/file/d/1WQLUO0SSqi1Kq43kF1mvO_jlRUBxmKWa/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_plano_techo.pdf</a> <span class="d">2026-11-22</span><span class="n">Ceiling plan: 7 LED lamps, cable tray, Wi-Fi APs, fans, lux values. Current version.</span></li><li><a href="https://drive.google.com/file/d/1nybOnk_AA6fBqGE8CbG3C-AIDfFsSpwo/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_plano_techo.pdf (earlier)</a> <span class="d">2026-11-21</span><span class="n">Listed in the Project Outputs sheet, SI Code Lab tab.</span></li><li><a href="https://drive.google.com/file/d/1_F3qy1c5t-lKkC5OqdjLVesJKuKXm8HT/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_plano.pdf</a> <span class="d">2026-11-22</span><span class="n">Furnished floor plan with dimensions.</span></li><li><a href="https://drive.google.com/file/d/1YV8n1-vhX4e0_d1ce42tbLVfteOQpYzd/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_plano_contexto.pdf</a> <span class="d">2026-11-22</span><span class="n">Roof-garden context plan.</span></li><li><a href="https://drive.google.com/file/d/1hswLIOoydq0FIboNrtY28YJ_o3_4nGlU/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_carpinteria_Rene.pdf</a> <span class="d">2026-11-22</span><span class="n">Joinery drawings, 10 sheets.</span></li><li><a href="https://drive.google.com/file/d/18ioCdnpR_av7aSRpxHiErO309J754pAu/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_vidrio_aluminio.pdf</a> <span class="d">2026-11-22</span><span class="n">Glass and aluminium wall with automatic door, 2 sheets.</span></li><li><a href="https://drive.google.com/file/d/1Dntx8oisttL9KqmK3vLgdFp3hX9ZSFe4/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_walkthrough.mp4</a> <span class="d">2026-11-18</span><span class="n">Video walkthrough (about 28 MB).</span></li></ul></details><details class="docgrp"><summary>Torre A Lab · 3D viewer files (originals in Drive) <span class="c">3</span></summary><ul><li><a href="https://drive.google.com/file/d/1BzBIvJuoqBm3P5UFqfVgeVBJU82ff-6q/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_3D.html</a> <span class="d">2026-11-18</span><span class="n">Download and open in a browser.</span></li><li><a href="https://drive.google.com/file/d/1QGwPqPtzBUsfSF8asgIqg08bt5mrruxd/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_3D_iluminacion.html</a> <span class="d">2026-11-21</span><span class="n">Lighting study.</span></li><li><a href="https://drive.google.com/file/d/1EEFV2R0UrtEgtvJa-8wsRgj1BqMmaEqk/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_3D_iluminacion_8PM_selva.html</a> <span class="d">2026-11-22</span><span class="n">8 PM view with jungle context.</span></li></ul></details><details class="docgrp" open><summary>Coworking table for 2 · AI Code Lab <span class="c">5</span></summary><ul><li><a href="https://drive.google.com/file/d/1nL6w2lhzeEZEaudHMaDTAwWBXLis6lV0/view" target="_blank" rel="noopener">mesa-coworking-2-personas_ficha-tecnica.pdf</a> <span class="d">2026-10-19</span><span class="n">Technical sheet, 2 pages.</span></li><li><a href="https://docs.google.com/spreadsheets/d/1CJV1x7Iq0T9m-ZlaDDtmz9Vfu4WBvFoTLsqfhUBjKoQ/edit" target="_blank" rel="noopener">AI Code Lab - Mesa Coworking 2 Personas (sheet)</a> <span class="d">2026-10-23</span><span class="n">Summary and cut list.</span></li><li><a href="https://drive.google.com/file/d/1upIWSyBd2ncbTmTfjYeSWz-XdU2RThvn/view" target="_blank" rel="noopener">mesa-coworking-2-personas_3d.html</a> <span class="d">2026-10-19</span><span class="n">Desktop viewer file.</span></li><li><a href="https://drive.google.com/file/d/1RZVIj9tkcR5Hojtu-Y06p1MFzqvu5If1/view" target="_blank" rel="noopener">mesa-coworking-2-personas_3d_movil.html</a> <span class="d">2026-10-19</span><span class="n">Mobile viewer file.</span></li><li><a href="https://drive.google.com/drive/folders/11iQ7va3z9SQtaOy7ljyYLZjJHsCh1TLa" target="_blank" rel="noopener">AI Code Lab - Mesa Coworking 2P (Drive folder)</a> <span class="d">2026-10-20</span><span class="n">Technical sheet, viewers and images.</span></li></ul></details><details class="docgrp" open><summary>Quotes, pricing &amp; tracker <span class="c">9</span></summary><ul><li><a href="https://drive.google.com/file/d/1LEjy5fBAtFYtxDNWx2ShL7DIIMQ44vcB/view" target="_blank" rel="noopener">Kaabin_TorreA_Lab_expediente_2026-11-22.pdf</a> <span class="d">2026-11-22</span><span class="n">Lab project file, 21 pages: plans, lighting, joinery, glass wall, cost summary (p. 3), open items.</span></li><li><a href="https://docs.google.com/spreadsheets/d/1IBt8G4pWIH48KCZMh4Je31n_2Ar1ezrPpYVGdZbSRx0/edit" target="_blank" rel="noopener">Lab Torre A – Comparativo proveedores 21-nov-2026 (Quote Boss)</a> <span class="d">2026-11-25</span><span class="n">Supplier comparison, SBQ-2026-006.</span></li><li><a href="https://docs.google.com/spreadsheets/d/1oyL1eUhUiKuJUPNNHzwkZKTrGaSYTUJi64buhViyFBY/edit" target="_blank" rel="noopener">Intelipark AI/SI Lab – Torre A – Cotización</a> <span class="d">2026-11-20</span><span class="n">Lab quote sheet (Design Boss), 44 lines.</span></li><li><a href="https://docs.google.com/spreadsheets/d/1gyZuCndgE50gDtJiYp6Sm2MFAJUZ4YQb5_K2inpjH1c/edit" target="_blank" rel="noopener">Auditoría Lab Torre A + Cotizaciones locales 2026-11-18</a> <span class="d">2026-11-18</span><span class="n">Audit of the Lab and local quotes.</span></li><li><a href="https://docs.google.com/spreadsheets/d/1OWFWJwe-uiMbQ9l4ZbpReBrSxRFdDkjhpvYwBCwTs7Y/edit" target="_blank" rel="noopener">AI Code Lab – Project Tracker</a> <span class="d">2026-10-19</span><span class="n">Team, deliverables, open tasks and log.</span></li><li><a href="https://drive.google.com/file/d/1tM4Vq_A8nQ2NwPhagjWayp4fqQhqYlvw/view" target="_blank" rel="noopener">Proveedor_Empautech_COT-000014_AssaAbloy_BRK1100E_2026-11-23.pdf</a> <span class="d">2026-11-23</span><span class="n">Supplier quote: automatic door operator.</span></li><li><a href="https://drive.google.com/file/d/1fmv3ozt_yNm6iswu9TsONhF3wlCkQ-4j/view" target="_blank" rel="noopener">Stanley_OT-72017-26_DuraGlide_OOX_2026-11-24.pdf</a> <span class="d">2026-11-24</span><span class="n">Supplier quote: DuraGlide sliding door.</span></li><li><a href="https://drive.google.com/file/d/1d6qfPJvI31IGuHFx_2K4oB4Ktj8w2_XS/view" target="_blank" rel="noopener">Cotizacion_Rene_coworking_2026-10-11.jpg</a> <span class="d">2026-10-11</span><span class="n">Reference: René coworking joinery quote.</span></li><li><a href="https://drive.google.com/file/d/1lm7NN-rxJ2weVv_peP2bWKSpaqrLXaw0/view" target="_blank" rel="noopener">Plano_A-2_Mueble_Coworking_2025-02-25.pdf</a> <span class="d">2025-02-25</span><span class="n">Reference: coworking furniture drawing A-2.</span></li></ul></details><details class="docgrp"><summary>LE quote drafts SBQ-2026-006 (all versions) <span class="c">17</span></summary><ul><li><a href="https://drive.google.com/file/d/1cPLmlT_GnC9nOrKdEjVpcYUCmUB80iAM/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v5_7_lamparas.pdf</a> <span class="d">2026-11-22</span><span class="n">v5 with 7 lamps (latest).</span></li><li><a href="https://drive.google.com/file/d/1SHHi3IiLQFlzreDVA-z4g-icRzYPnBeN/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v5_7_lamparas.xlsx</a> <span class="d">2026-11-22</span></li><li><a href="https://docs.google.com/spreadsheets/d/1V3YnuiCOKy-VK-s2e1N4UMEsOejGlwcJ/edit" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v5.xlsx</a> <span class="d">2026-11-21</span><span class="n">v5 draft, not sent.</span></li><li><a href="https://drive.google.com/file/d/1guIlhRMFiMLLgtFLmxGv72d0ICTcqH5f/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v5.pdf</a> <span class="d">2026-11-18</span><span class="n">v5 draft, not sent.</span></li><li><a href="https://docs.google.com/spreadsheets/d/1T6OIINnbyT2BK6SxEJ9SqKTWGZyO1Gsm/edit" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v5 (old).xlsx</a> <span class="d">2026-11-21</span><span class="n">Earlier copy of v5.</span></li><li><a href="https://drive.google.com/file/d/1R9WaJW6zpHxbTcrVw4beHk0yZoktAs8w/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v4_rev2.pdf</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1PYw90kzbVxfOscfS0Cv-6hc_0kANwd70/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v4_rev2.xlsx</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1KiO32VB7YyfD82KIrKaw3HLpCJFiM1HG/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v4.pdf</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1wugqmweTQWTbSgithEBKzWP0hg2ezlEa/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v4.xlsx</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1fXQRzbGzhmpfm0jaydc4wrWRdZ2MFY1e/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v3.pdf</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1m48Ij3iTA3eVJe3gYdFiLZB96kZ5XFv7/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v3.xlsx</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1aUBrRytc4C1N4QP2ptW45RK0fCcYRRml/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v2.pdf</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1suBuhpSeSpFdtFql30xisITcdhBopYHm/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v2.xlsx</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/18Bn7TWmH6yDmWBJq6yQ0u7QWHM3JiyEa/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v1.pdf</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/file/d/1vF4n5CTZEJRkQ_yY2N2TRy2sBGgPd22k/view" target="_blank" rel="noopener">Cotizacion_LE_Kaabin_TorreA_Lab_BORRADOR_v1.xlsx</a> <span class="d">2026-11-18</span></li><li><a href="https://drive.google.com/drive/folders/1pvgITjHza1PpaiGHp9gMbOx9lQ95nkhp" target="_blank" rel="noopener">Kaabin Torre A Lab (coworking) · Drive folder</a> <span class="d">2026-11-18</span><span class="n">All quote versions and supplier quotes.</span></li><li><a href="https://drive.google.com/drive/folders/1DFy8vMgy9jAHoq30WRNPKCN7cbO4Ds69" target="_blank" rel="noopener">Kaabin Torre A - Intelipark AI-SI Lab (18-nov-2026) · Drive folder</a> <span class="d">2026-11-20</span><span class="n">Project file, plans, renders, viewers.</span></li></ul></details>
+</section>
+</main>
+<footer>SI Code Lab · Intelipark · Tulum, Quintana Roo · design draft</footer>
+</body>
+</html>
